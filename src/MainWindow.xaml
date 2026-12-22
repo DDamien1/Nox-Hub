@@ -1,0 +1,186 @@
+<Window x:Class="NoxHub.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="NOX Hub" Width="376" Height="820" MinWidth="320" MinHeight="460" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="CanResizeWithGrip" WindowStartupLocation="Manual" Loaded="OnLoaded" Closing="OnClosing">
+ <Border x:Name="Frame" CornerRadius="19" BorderThickness="1" Padding="13" Background="#F20D0B14">
+  <Border.BorderBrush><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#EF4BC9" Offset="0"/><GradientStop Color="#443052" Offset=".45"/><GradientStop Color="#27E2EE" Offset="1"/></LinearGradientBrush></Border.BorderBrush>
+  <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="3"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+   <Grid MouseLeftButtonDown="DragHeader" Margin="2,0,2,9">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <Viewbox Width="34" Height="34"><Canvas Width="42" Height="42"><Path Data="M21,2 L37,11 L37,31 L21,40 L5,31 L5,11 Z M13,30 L13,12 L29,30 L29,12" StrokeThickness="2" StrokeLineJoin="Round"><Path.Stroke><LinearGradientBrush><GradientStop Color="#EF4BC9" Offset="0"/><GradientStop Color="#27E2EE" Offset="1"/></LinearGradientBrush></Path.Stroke></Path></Canvas></Viewbox>
+    <StackPanel Grid.Column="1" Margin="8,0"><TextBlock Text="N O X  H U B" FontSize="20" FontWeight="SemiBold"/><TextBlock Text="MIDNIGHT CYBERPUNK" FontSize="9" Foreground="#A77DF9"/></StackPanel>
+    <StackPanel Grid.Column="2" Orientation="Horizontal"><Button Content="⚙" ToolTip="Paramètres" Click="ToggleSettings" Padding="9,5"/><Button Content="–" ToolTip="Réduire" Click="Minimize" Padding="9,5"/><Button Content="×" ToolTip="Fermer" Click="CloseWindow" Padding="8,5"/></StackPanel>
+   </Grid>
+   <Border Grid.Row="1" CornerRadius="2"><Border.Background><LinearGradientBrush><GradientStop Color="#EF4BC9" Offset="0"/><GradientStop Color="#A77DF9" Offset=".5"/><GradientStop Color="#27E2EE" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+   <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,10,3,2">
+    <StackPanel>
+     <Border x:Name="Settings" Visibility="Collapsed" Background="#20192C" BorderBrush="#624475" BorderThickness="1" CornerRadius="13" Padding="12" Margin="0,0,0,10">
+      <StackPanel><TextBlock Text="PARAMÈTRES" FontSize="15" FontWeight="SemiBold" Foreground="#EF4BC9"/>
+       <CheckBox x:Name="TopCheck" Content="Toujours au premier plan" Checked="SettingsChanged" Unchecked="SettingsChanged"/>
+       <CheckBox x:Name="StartupCheck" Content="Démarrer avec Windows" Checked="StartupChanged" Unchecked="StartupChanged"/>
+       <TextBlock Text="Opacité du verre" Foreground="{StaticResource Muted}" Margin="0,6,0,0"/><Slider x:Name="GlassSlider" Minimum="65" Maximum="100" Value="95" ValueChanged="SettingsChanged" IsSnapToTickEnabled="True" TickFrequency="5"/>
+       <TextBlock Text="MODULES AFFICHÉS" FontWeight="SemiBold" Foreground="#CBB0FF" Margin="0,10,0,3"/>
+       <CheckBox x:Name="ShowClimate" Content="Climate Control" IsChecked="True" Checked="ModulesChanged" Unchecked="ModulesChanged"/>
+       <CheckBox x:Name="ShowHue" Content="Philips Hue" IsChecked="True" Checked="ModulesChanged" Unchecked="ModulesChanged"/>
+       <CheckBox x:Name="ShowSpotify" Content="Spotify" IsChecked="True" Checked="ModulesChanged" Unchecked="ModulesChanged"/>
+       <CheckBox x:Name="ShowSystem" Content="Monitoring PC" IsChecked="True" Checked="ModulesChanged" Unchecked="ModulesChanged"/>
+       <CheckBox x:Name="ShowNetwork" Content="Speedtest Internet" IsChecked="True" Checked="ModulesChanged" Unchecked="ModulesChanged"/>
+       <TextBlock Text="Spotify Connect (optionnel)" FontWeight="SemiBold" Margin="0,10,0,0"/><TextBlock Text="Sans identifiant, le lecteur Windows de Spotify fonctionne localement." FontSize="11" Foreground="{StaticResource Muted}"/>
+       <TextBox x:Name="SpotifyId" ToolTip="Client ID Spotify" /><TextBlock Text="URI de redirection : http://127.0.0.1:48731/callback" FontSize="10" Foreground="{StaticResource Muted}"/>
+       <WrapPanel><Button Content="Connecter Spotify" Click="ConnectSpotify"/><Button Content="Mode local" Click="DisconnectSpotify"/></WrapPanel>
+       <TextBlock Text="Climate Control · Sensibo" FontWeight="SemiBold" Margin="0,10,0,0"/>
+       <TextBlock Text="Importe la configuration de Climate Control ou saisis ta propre clé API. La clé reste protégée par Windows." FontSize="11" Foreground="{StaticResource Muted}"/>
+       <Button x:Name="ClimateImportBtn" Content="Importer Climate Control existant" Click="ClimateImport" Margin="0,5,0,2"/>
+       <TextBlock Text="Clé API Sensibo" Foreground="{StaticResource Muted}" FontSize="11"/>
+       <PasswordBox x:Name="ClimateKey" ToolTip="Clé API personnelle Sensibo"/>
+       <CheckBox x:Name="ClimateRemember" Content="Mémoriser la clé chiffrée sur ce PC" IsChecked="True"/>
+       <WrapPanel><Button x:Name="ClimateConnectBtn" Content="Connecter" Click="ClimateConnect"/><Button x:Name="ClimateDisconnectBtn" Content="Déconnecter" Click="ClimateDisconnect"/><Button Content="Obtenir une clé" Click="ClimateKeyPage"/></WrapPanel>
+       <TextBlock x:Name="ClimateSetupStatus" Text="" Foreground="#CBB0FF" FontSize="11"/>
+       <Button Content="Fermer les paramètres" Click="ToggleSettings" Margin="0,10,0,0"/>
+      </StackPanel>
+     </Border>
+     <Border x:Name="ClimateCard" Background="#EE1C152D" BorderBrush="#685097" BorderThickness="1" CornerRadius="14" Padding="11" Margin="0,0,0,10">
+      <StackPanel>
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Path Data="M10,0 L10,20 M0,10 L20,10 M3,3 L17,17 M17,3 L3,17 M7,3 L10,6 L13,3 M7,17 L10,14 L13,17" Stroke="#A77DF9" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="20" Height="20" Stretch="Uniform" Margin="0,0,7,0"/><TextBlock Text="C L I M A T E   C O N T R O L" FontSize="12" FontWeight="SemiBold" Foreground="#CBB0FF" VerticalAlignment="Center"/></StackPanel>
+        <Button Grid.Column="1" Content="−" Click="CollapseClimate" ToolTip="Replier / déplier" Padding="8,2"/>
+       </Grid>
+       <StackPanel x:Name="ClimateBody">
+        <TextBlock x:Name="ClimateStatus" Text="Sensibo non connecté" Foreground="#CBB0FF" FontSize="11" Margin="0,4,0,8"/>
+        <Button x:Name="ClimateSetupBtn" Content="Configurer Sensibo" Click="ClimateShowSettings" Margin="0,3,0,2"/>
+        <StackPanel x:Name="ClimateControls" Visibility="Collapsed">
+         <ComboBox x:Name="ClimateDevice" SelectionChanged="ClimateDeviceChanged" Margin="0,0,0,8" ToolTip="Choisir le climatiseur" DisplayMemberPath="Name"/>
+         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <StackPanel><TextBlock x:Name="ClimatePowerState" Text="—" FontWeight="SemiBold" Foreground="#A77DF9"/><TextBlock x:Name="ClimateRoom" Text="Ambiante — · Humidité —" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,4,0,0"/></StackPanel>
+          <Button x:Name="ClimatePower" Grid.Column="1" Content="⏻" FontSize="22" Padding="13,5" Click="ClimateTogglePower" IsEnabled="False" BorderBrush="#A77DF9" ToolTip="Marche / arrêt"/>
+         </Grid>
+         <Border Background="#171528" BorderBrush="#443154" BorderThickness="1" CornerRadius="12" Margin="0,8,0,8" Padding="5">
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="44"/><ColumnDefinition Width="*"/><ColumnDefinition Width="44"/></Grid.ColumnDefinitions>
+           <Button x:Name="ClimateMinus" Content="−" FontSize="21" VerticalAlignment="Center" Click="ClimateTempMinus" IsEnabled="False" Padding="8,6"/>
+           <StackPanel Grid.Column="1" HorizontalAlignment="Center"><TextBlock Text="CONSIGNE" FontSize="10" Foreground="{StaticResource Muted}" HorizontalAlignment="Center"/><TextBlock x:Name="ClimateTarget" Text="— °" FontSize="30" Foreground="#D3B4FF" FontFamily="Consolas" HorizontalAlignment="Center"/></StackPanel>
+           <Button x:Name="ClimatePlus" Grid.Column="2" Content="+" FontSize="21" VerticalAlignment="Center" Click="ClimateTempPlus" IsEnabled="False" Padding="8,6"/>
+          </Grid>
+         </Border>
+         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <StackPanel><TextBlock Text="Mode" FontSize="11" Foreground="{StaticResource Muted}"/><ComboBox x:Name="ClimateMode" SelectionChanged="ClimateModeChanged" Margin="0,4,0,0" DisplayMemberPath="Label" IsEnabled="False"/></StackPanel>
+          <StackPanel Grid.Column="2"><TextBlock Text="Ventilation" FontSize="11" Foreground="{StaticResource Muted}"/><ComboBox x:Name="ClimateFan" SelectionChanged="ClimateFanChanged" Margin="0,4,0,0" DisplayMemberPath="Label" IsEnabled="False"/></StackPanel>
+         </Grid>
+         <Grid Margin="0,7,0,0"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+          <StackPanel><TextBlock Text="Oscillation" FontSize="11" Foreground="{StaticResource Muted}"/><ComboBox x:Name="ClimateSwing" SelectionChanged="ClimateSwingChanged" Margin="0,4,0,0" DisplayMemberPath="Label" IsEnabled="False"/></StackPanel>
+          <Button x:Name="ClimateReload" Grid.Column="1" Content="Actualiser" Click="ClimateRefreshClick" VerticalAlignment="Bottom" Margin="8,0,0,0" Padding="4,5"/>
+         </Grid>
+        </StackPanel>
+       </StackPanel>
+      </StackPanel>
+     </Border>
+     <Border x:Name="HueCard" Background="#EE20192E" BorderBrush="#895B99" BorderThickness="1" CornerRadius="14" Padding="11" Margin="0,0,0,10">
+      <StackPanel>
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Path Data="M6,15 C6,11 2,10 2,6 A8,8 0 0 1 18,6 C18,10 14,11 14,15 Z M6,18 L14,18 M8,21 L12,21" Stroke="#F3A9D6" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="20" Height="22" Stretch="Uniform" Margin="0,0,8,0"/><TextBlock Text="P H I L I P S   H U E" Foreground="#F3A9D6" FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center"/></StackPanel>
+        <Button Grid.Column="1" Content="−" Click="CollapseHue" ToolTip="Replier / déplier" Padding="8,2"/>
+       </Grid>
+       <StackPanel x:Name="HueBody">
+        <TextBlock x:Name="HueStatus" Text="Bridge non connecté" Foreground="#D8B1E4" FontSize="11" Margin="0,4,0,8"/>
+        <StackPanel x:Name="HueControls" Visibility="Collapsed">
+         <ComboBox x:Name="HueDevice" SelectionChanged="HueDeviceChanged" Margin="0,0,0,8" ToolTip="Choisir une pièce, zone ou lampe"/>
+         <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock x:Name="HueState" Text="—" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#F3A9D6"/><Button x:Name="HuePower" Grid.Column="1" Content="Allumer" Click="HuePowerClick" BorderBrush="#F3A9D6" Padding="12,7"/></Grid>
+         <Border Background="#171528" BorderBrush="#513755" BorderThickness="1" CornerRadius="11" Margin="0,8" Padding="5">
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="44"/><ColumnDefinition Width="*"/><ColumnDefinition Width="44"/></Grid.ColumnDefinitions>
+           <Button x:Name="HueDimDown" Content="−" FontSize="20" Click="HueDimClick" Padding="8,5"/><StackPanel Grid.Column="1" HorizontalAlignment="Center"><TextBlock Text="LUMINOSITÉ" FontSize="10" Foreground="{StaticResource Muted}" HorizontalAlignment="Center"/><TextBlock x:Name="HueBrightness" Text="—" FontSize="26" FontFamily="Consolas" Foreground="#F3A9D6" HorizontalAlignment="Center"/></StackPanel><Button x:Name="HueDimUp" Grid.Column="2" Content="+" FontSize="20" Click="HueDimClick" Padding="8,5"/>
+          </Grid>
+         </Border>
+         <StackPanel x:Name="HueColorOptions">
+          <TextBlock Text="Ambiances" Foreground="{StaticResource Muted}" FontSize="11"/>
+          <UniformGrid x:Name="HueColors" Columns="4" Margin="0,3,0,0">
+           <Button Content="Violet" Tag="48000" Click="HuePresetClick" Background="#443063" BorderBrush="#AD84FF" Padding="4,7" FontSize="11"/><Button Content="Rose" Tag="57000" Click="HuePresetClick" Background="#62304F" BorderBrush="#EF4BC9" Padding="4,7" FontSize="11"/><Button Content="Cyan" Tag="32768" Click="HuePresetClick" Background="#1B4955" BorderBrush="#27E2EE" Padding="4,7" FontSize="11"/><Button Content="Bleu" Tag="44000" Click="HuePresetClick" Background="#283D66" BorderBrush="#819FFF" Padding="4,7" FontSize="11"/>
+          </UniformGrid>
+          <UniformGrid x:Name="HueWhites" Columns="2"><Button Content="Blanc chaud" Tag="warm" Click="HuePresetClick" BorderBrush="#E6B28A" FontSize="11" Padding="4,6"/><Button Content="Blanc froid" Tag="cool" Click="HuePresetClick" BorderBrush="#BFE0FA" FontSize="11" Padding="4,6"/></UniformGrid>
+         </StackPanel>
+         <UniformGrid Columns="2" Margin="0,4,0,0"><Button x:Name="HueReload" Content="Actualiser" Click="HueRefreshClick" FontSize="11" Padding="4,5"/><Button Content="Configurer" Click="HueShowSetup" FontSize="11" Padding="4,5"/></UniformGrid>
+        </StackPanel>
+        <StackPanel x:Name="HueSetup">
+         <TextBlock Text="Bridge Hue sur le même réseau" FontSize="11" Foreground="{StaticResource Muted}"/>
+         <TextBox x:Name="HueAddress" ToolTip="Adresse IPv4 du Bridge, disponible dans l’application Hue"/>
+         <UniformGrid Columns="2"><Button x:Name="HueDiscoverBtn" Content="Détecter" Click="HueDiscoverClick" FontSize="12" Padding="4,6"/><Button x:Name="HuePairBtn" Content="Associer" Click="HuePairClick" BorderBrush="#F3A9D6" FontSize="12" Padding="4,6"/></UniformGrid>
+         <Button x:Name="HueForgetBtn" Content="Oublier la connexion locale" Click="HueForgetClick" FontSize="11" Padding="4,5"/>
+         <TextBlock Text="Détection via Philips Hue ou IP manuelle. L’association nécessite le bouton physique du Bridge." FontSize="10" Foreground="{StaticResource Muted}" Margin="0,5,0,0"/>
+        </StackPanel>
+       </StackPanel>
+      </StackPanel>
+     </Border>
+     <Border x:Name="SpotifyCard" Background="#EE281629" BorderBrush="#803B77" BorderThickness="1" CornerRadius="14" Padding="11" Margin="0,0,0,10">
+      <StackPanel>
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="♫  S P O T I F Y" FontSize="14" FontWeight="SemiBold" Foreground="#FF9CE2" VerticalAlignment="Center"/><Button Grid.Column="1" Content="−" Click="CollapseMusic" ToolTip="Replier / déplier" Padding="8,2"/></Grid>
+       <StackPanel x:Name="MusicBody">
+        <TextBlock x:Name="MusicStatus" Text="Recherche du lecteur Windows…" Foreground="#E0A1D5" FontSize="11" Margin="0,3,0,9"/>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="80"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><Border Background="#402540" CornerRadius="9" Width="74" Height="74" ClipToBounds="True"><Grid><TextBlock Text="♫" FontSize="32" Foreground="#946082" HorizontalAlignment="Center" VerticalAlignment="Center"/><Image x:Name="AlbumArt" Stretch="UniformToFill"/></Grid></Border>
+         <StackPanel Grid.Column="1" Margin="7,6,0,0"><TextBlock x:Name="Track" Text="Aucun morceau" FontSize="17" FontWeight="SemiBold"/><TextBlock x:Name="Artist" Text="Ouvre Spotify" Foreground="#D2ACD1" FontSize="13" Margin="0,3,0,0"/><TextBlock x:Name="Album" FontSize="11" Foreground="{StaticResource Muted}"/></StackPanel>
+        </Grid>
+        <Slider x:Name="TrackPosition" Minimum="0" Maximum="1" Value="0" Margin="0,6,0,0" Foreground="#EF4BC9" IsMoveToPointEnabled="True" PreviewMouseLeftButtonDown="SeekStart" PreviewMouseLeftButtonUp="SeekEnd"/>
+        <Grid><TextBlock x:Name="Elapsed" Text="--:--" FontSize="11" Foreground="{StaticResource Muted}"/><TextBlock x:Name="Duration" Text="--:--" HorizontalAlignment="Right" FontSize="11" Foreground="{StaticResource Muted}"/></Grid>
+        <UniformGrid Columns="3" Margin="14,5"><Button x:Name="PrevBtn" Content="◀◀" Click="Previous" ToolTip="Précédent"/><Button x:Name="PlayBtn" Content="▶" Click="PlayPause" Background="#58304F" BorderBrush="#EF4BC9" FontSize="18" ToolTip="Lecture / pause"/><Button x:Name="NextBtn" Content="▶▶" Click="Next" ToolTip="Suivant"/></UniformGrid>
+        <StackPanel x:Name="RemoteVolume" Visibility="Collapsed"><TextBlock Text="Volume Spotify Connect" FontSize="11" Foreground="{StaticResource Muted}"/><Slider x:Name="Volume" Minimum="0" Maximum="100" Value="50" PreviewMouseLeftButtonUp="VolumeChanged"/></StackPanel>
+        <Button Content="Ouvrir Spotify" Click="OpenSpotify" Margin="0,2,0,0"/>
+       </StackPanel>
+      </StackPanel>
+     </Border>
+     <Border x:Name="SystemCard" Background="#EE10232C" BorderBrush="#266D7B" BorderThickness="1" CornerRadius="14" Padding="11">
+      <StackPanel>
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions><TextBlock Text="⌁  S Y S T E M" Foreground="#73EDF5" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center"/><Button Grid.Column="1" Content="−" Click="CollapseHardware" ToolTip="Replier / déplier" Padding="8,2"/></Grid>
+       <StackPanel x:Name="HardwareBody">
+        <TextBlock x:Name="HardwareStatus" Text="Initialisation des capteurs…" Foreground="#83BCC4" FontSize="11" Margin="0,3,0,9"/><TextBlock x:Name="CpuSensorLabel" Text="" FontSize="10" Foreground="{StaticResource Muted}" Margin="0,0,0,7"/>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="8"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+         <Border Background="#111A26" CornerRadius="11" Padding="9"><StackPanel>
+          <TextBlock Text="CPU" Foreground="#27E2EE" HorizontalAlignment="Center"/>
+          <Viewbox Stretch="Uniform" Height="80" Margin="0,4,0,0"><Canvas Width="120" Height="78">
+           <Path Data="M9,62 A51,51 0 0 1 111,62" Stroke="#293B49" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+           <Path x:Name="CpuGlow" Stroke="#27E2EE" StrokeThickness="12" Opacity=".12" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+           <Path x:Name="CpuGauge" Stroke="#27E2EE" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+           <TextBlock x:Name="CpuTemp" Text="— °C" Canvas.Top="35" Width="120" TextAlignment="Center" FontSize="23" FontFamily="Consolas" Foreground="#27E2EE"/>
+           <TextBlock Text="0" Canvas.Left="6" Canvas.Top="66" FontSize="8" Foreground="#91AABD"/><TextBlock Text="110" Canvas.Left="100" Canvas.Top="66" FontSize="8" Foreground="#91AABD"/>
+          </Canvas></Viewbox>
+          <TextBlock x:Name="CpuName" Text="Processeur" FontSize="10" TextAlignment="Center" Foreground="{StaticResource Muted}" Height="29"/>
+          <TextBlock x:Name="CpuLoad" Text="— % charge" FontSize="11" HorizontalAlignment="Center"/><ProgressBar x:Name="CpuBar" Margin="0,4,0,0"/>
+         </StackPanel></Border>
+         <Border Grid.Column="2" Background="#111A26" CornerRadius="11" Padding="9"><StackPanel>
+          <TextBlock Text="GPU" Foreground="#EF4BC9" HorizontalAlignment="Center"/>
+          <Viewbox Stretch="Uniform" Height="80" Margin="0,4,0,0"><Canvas Width="120" Height="78">
+           <Path Data="M9,62 A51,51 0 0 1 111,62" Stroke="#3E2C43" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+           <Path x:Name="GpuGlow" Stroke="#EF4BC9" StrokeThickness="12" Opacity=".12" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+           <Path x:Name="GpuGauge" Stroke="#EF4BC9" StrokeThickness="6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+           <TextBlock x:Name="GpuTemp" Text="— °C" Canvas.Top="35" Width="120" TextAlignment="Center" FontSize="23" FontFamily="Consolas" Foreground="#EF4BC9"/>
+           <TextBlock Text="0" Canvas.Left="6" Canvas.Top="66" FontSize="8" Foreground="#91AABD"/><TextBlock Text="110" Canvas.Left="100" Canvas.Top="66" FontSize="8" Foreground="#91AABD"/>
+          </Canvas></Viewbox>
+          <TextBlock x:Name="GpuName" Text="Carte graphique" TextAlignment="Center" FontSize="10" Foreground="{StaticResource Muted}" Height="29"/>
+          <TextBlock x:Name="GpuLoad" Text="— % charge" FontSize="11" HorizontalAlignment="Center"/><ProgressBar x:Name="GpuBar" Margin="0,4,0,0" Foreground="#EF4BC9"/>
+         </StackPanel></Border>
+        </Grid>
+        <Grid Margin="0,10,0,4"><TextBlock Text="RAM" Foreground="#73EDF5"/><TextBlock x:Name="RamText" Text="—" HorizontalAlignment="Right" Foreground="#73EDF5" FontFamily="Consolas"/></Grid><ProgressBar x:Name="RamBar"/>
+        <TextBlock x:Name="ExtraSensors" Text="" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,7,0,0"/><Button x:Name="HardwareElevate" Visibility="Collapsed" Content="Relancer avec accès administrateur" Click="ElevateForSensors" Margin="0,7,0,0" Padding="6,4"/><Button Content="Diagnostic capteurs CPU" Click="CopySensorDiagnostic" Margin="0,7,0,0" Padding="6,4"/>
+       </StackPanel>
+      </StackPanel>
+     </Border>
+     <Border x:Name="NetworkCard" Background="#EE182030" BorderBrush="#4C618A" BorderThickness="1" CornerRadius="14" Padding="11" Margin="0,10,0,0">
+      <StackPanel>
+       <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Path Data="M2,8 Q10,0 18,8 M5,12 Q10,7 15,12 M8,16 Q10,14 12,16 M10,19 L10,20" Stroke="#27E2EE" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Width="20" Height="20" Stretch="Uniform" Margin="0,0,7,0"/><TextBlock Text="S P E E D T E S T" FontSize="14" FontWeight="SemiBold" Foreground="#9FD9FF" VerticalAlignment="Center"/></StackPanel>
+        <Button Grid.Column="1" Content="−" Click="CollapseNetwork" ToolTip="Replier / déplier" Padding="8,2"/>
+       </Grid>
+       <StackPanel x:Name="NetworkBody">
+        <TextBlock x:Name="SpeedStatus" Text="Moteur Ookla · à configurer" Foreground="{StaticResource Muted}" FontSize="11" Margin="0,4,0,9"/>
+        <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="10"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+         <Border Background="#121B29" CornerRadius="9" Padding="9"><StackPanel><TextBlock Text="↓ DOWNLOAD" Foreground="#27E2EE" FontSize="10"/><TextBlock x:Name="DownSpeed" Text="—" FontFamily="Consolas" Foreground="#27E2EE" FontSize="25"/><TextBlock Text="Mbit/s" FontSize="10" Foreground="{StaticResource Muted}"/></StackPanel></Border>
+         <Border Grid.Column="2" Background="#22182A" CornerRadius="9" Padding="9"><StackPanel><TextBlock Text="↑ UPLOAD" Foreground="#EF4BC9" FontSize="10"/><TextBlock x:Name="UpSpeed" Text="—" FontFamily="Consolas" Foreground="#EF4BC9" FontSize="25"/><TextBlock Text="Mbit/s" FontSize="10" Foreground="{StaticResource Muted}"/></StackPanel></Border>
+        </Grid>
+        <Grid Margin="0,9,0,3"><TextBlock x:Name="PingSpeed" Text="Ping — ms" Foreground="#A77DF9" FontSize="12"/><TextBlock x:Name="JitterSpeed" Text="Gigue — ms" HorizontalAlignment="Right" FontSize="12" Foreground="{StaticResource Muted}"/></Grid>
+        <Button x:Name="SpeedRun" Content="Lancer le speedtest" Click="RunSpeedTest" BorderBrush="#27E2EE" Margin="0,5,0,0"/>
+        <Button x:Name="SpeedCancel" Content="Annuler" Click="CancelSpeedTest" Visibility="Collapsed"/>
+        <UniformGrid Columns="2" Margin="0,4,0,0"><Button Content="Choisir le CLI" Click="SelectSpeedCli" FontSize="11" Padding="4,5"/><Button Content="Site Ookla ↗" Click="OpenOokla" FontSize="11" Padding="4,5"/></UniformGrid>
+        <TextBlock Text="Usage personnel · nécessite le CLI Ookla officiel installé séparément. Test à la demande ; consomme du débit." FontSize="10" Foreground="{StaticResource Muted}" Margin="0,6,0,0"/>
+       </StackPanel>
+      </StackPanel>
+     </Border>
+     <TextBlock Text="NOX HUB  ·  2.1.0" Foreground="#766986" HorizontalAlignment="Center" FontSize="10" Margin="0,12,0,0"/>
+    </StackPanel>
+   </ScrollViewer>
+  </Grid>
+ </Border>
+</Window>

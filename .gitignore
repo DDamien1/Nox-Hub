@@ -1,0 +1,18 @@
+# .NET / Visual Studio
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+*.pdb
+# Compiled distributions
+/Application/
+*.zip
+# Local credentials and preferences
+settings.json
+*.bin
+.env
+.env.*
+*.pfx
+*.pem
+*.key
