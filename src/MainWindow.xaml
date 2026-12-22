@@ -1,16 +1,16 @@
 <Window x:Class="NoxHub.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
  Title="NOX Hub" Width="376" Height="820" MinWidth="320" MinHeight="460" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="CanResizeWithGrip" WindowStartupLocation="Manual" Loaded="OnLoaded" Closing="OnClosing">
- <Border x:Name="Frame" CornerRadius="19" BorderThickness="1" BorderBrush="{DynamicResource NeonFlow}" Padding="13" Background="#F20D0B14">
-
+ <Border x:Name="Frame" CornerRadius="19" BorderThickness="1" Padding="13" Background="#F20D0B14">
+  <Border.BorderBrush><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#EF4BC9" Offset="0"/><GradientStop Color="#443052" Offset=".45"/><GradientStop Color="#27E2EE" Offset="1"/></LinearGradientBrush></Border.BorderBrush>
   <Grid><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="3"/><RowDefinition Height="*"/></Grid.RowDefinitions>
    <Grid MouseLeftButtonDown="DragHeader" Margin="2,0,2,9">
     <Grid.ColumnDefinitions><ColumnDefinition Width="40"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-    <Viewbox Width="34" Height="34"><Canvas Width="42" Height="42"><Path Data="M21,2 L37,11 L37,31 L21,40 L5,31 L5,11 Z M13,30 L13,12 L29,30 L29,12" StrokeThickness="2" StrokeLineJoin="Round" Stroke="{DynamicResource NeonFlow}"/></Canvas></Viewbox>
+    <Viewbox Width="34" Height="34"><Canvas Width="42" Height="42"><Path x:Name="NeonLogo" Data="M21,2 L37,11 L37,31 L21,40 L5,31 L5,11 Z M13,30 L13,12 L29,30 L29,12" StrokeThickness="2" StrokeLineJoin="Round"><Path.Stroke><LinearGradientBrush><GradientStop Color="#EF4BC9" Offset="0"/><GradientStop Color="#27E2EE" Offset="1"/></LinearGradientBrush></Path.Stroke></Path></Canvas></Viewbox>
     <StackPanel Grid.Column="1" Margin="8,0" VerticalAlignment="Center"><TextBlock Text="N O X  H U B" FontSize="20" FontWeight="SemiBold"/></StackPanel>
     <StackPanel Grid.Column="2" Orientation="Horizontal"><Button Content="⚙" ToolTip="Paramètres" Click="ToggleSettings" Padding="9,5"/><Button Content="–" ToolTip="Réduire" Click="Minimize" Padding="9,5"/><Button Content="×" ToolTip="Fermer" Click="CloseWindow" Padding="8,5"/></StackPanel>
    </Grid>
-   <Border Grid.Row="1" CornerRadius="2" Background="{DynamicResource NeonFlow}"/>
-   <ScrollViewer x:Name="HubScroll" Grid.Row="2" ScrollChanged="NeonScrollChanged" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,10,3,2">
+   <Border x:Name="NeonDivider" Grid.Row="1" CornerRadius="2"><Border.Background><LinearGradientBrush><GradientStop Color="#EF4BC9" Offset="0"/><GradientStop Color="#A77DF9" Offset=".5"/><GradientStop Color="#27E2EE" Offset="1"/></LinearGradientBrush></Border.Background></Border>
+   <ScrollViewer x:Name="HubScroll" Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="0,10,3,2">
     <StackPanel>
      <Border x:Name="Settings" Visibility="Collapsed" Background="#20192C" BorderBrush="#624475" BorderThickness="1" CornerRadius="13" Padding="12" Margin="0,0,0,10">
       <StackPanel><TextBlock Text="PARAMÈTRES" FontSize="15" FontWeight="SemiBold" Foreground="#EF4BC9"/>
@@ -178,7 +178,7 @@
        </StackPanel>
       </StackPanel>
      </Border>
-     <TextBlock Text="NOX HUB  ·  2.1.2" Foreground="#766986" HorizontalAlignment="Center" FontSize="10" Margin="0,12,0,0"/>
+     <TextBlock Text="NOX HUB  ·  2.1.3" Foreground="#766986" HorizontalAlignment="Center" FontSize="10" Margin="0,12,0,0"/>
     </StackPanel>
    </ScrollViewer>
   </Grid>

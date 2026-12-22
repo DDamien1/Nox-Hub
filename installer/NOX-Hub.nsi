@@ -9,10 +9,10 @@ Unicode true
  !error "Provide /DMANIFEST=path to generated uninstaller file list"
 !endif
 !ifndef OUTPUT
- !define OUTPUT "NOX-Hub-Setup-2.1.2-x64.exe"
+ !define OUTPUT "NOX-Hub-Setup-2.1.3-x64.exe"
 !endif
 !ifndef VERSION
- !define VERSION "2.1.2"
+ !define VERSION "2.1.3"
 !endif
 !ifndef ESTIMATED_KB
  !define ESTIMATED_KB 195000

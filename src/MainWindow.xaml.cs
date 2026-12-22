@@ -12,10 +12,6 @@ using Microsoft.Win32;
 namespace NoxHub;
 public partial class MainWindow:Window
 {
-    // The phase is derived only from the main ScrollViewer position; there is no animation clock.
-    readonly Color[] neonPalette={Color.FromRgb(239,75,201),Color.FromRgb(167,125,249),Color.FromRgb(39,226,238)};
-    LinearGradientBrush? neonScrollBrush;
-    double neonLastPhase=-1;
     readonly WindowsMusic local=new();readonly SpotifyConnect spotify=new();readonly Sensors sensors=new();
     readonly DispatcherTimer musicTimer=new(){Interval=TimeSpan.FromSeconds(2)}, sensorTimer=new(){Interval=TimeSpan.FromSeconds(2)};
     readonly CancellationTokenSource lifetime=new();
@@ -25,36 +21,14 @@ public partial class MainWindow:Window
     record Prefs(double Left,double Top,double Width,double Height,bool Topmost,double Opacity,string SpotifyId,string ClimateDeviceId,bool? ShowClimate=null,bool? ShowSpotify=null,bool? ShowSystem=null,bool? ShowNetwork=null,string? SpeedtestPath=null,bool? ShowHue=null,string? HueSelected=null);
     public MainWindow(){
         InitializeComponent();
-        if(Application.Current.TryFindResource("NeonFlow") is LinearGradientBrush initial)
-        {
-            neonScrollBrush=initial.Clone();
-            Resources["NeonFlow"]=neonScrollBrush;
-        }
         musicTimer.Tick+=async (_,_)=>await RefreshMusic();sensorTimer.Tick+=async (_,_)=>await RefreshHardware();climateTimer.Tick+=async (_,_)=>await ClimateRefresh();hueTimer.Tick+=async (_,_)=>await HueRefresh();
-    }
-    void NeonScrollChanged(object sender,ScrollChangedEventArgs e)
-    {
-        if(neonScrollBrush==null||!ReferenceEquals(e.OriginalSource,HubScroll))return;
-        double range=HubScroll.ScrollableHeight;
-        double phase=range>0?Math.Clamp(HubScroll.VerticalOffset/range,0,1)*2:0;
-        if(Math.Abs(phase-neonLastPhase)<.00001)return;
-        neonLastPhase=phase;
-        int offset=(int)Math.Floor(phase);
-        double t=phase-offset;
-        for(int i=0;i<neonScrollBrush.GradientStops.Count;i++)
-        {
-            var a=neonPalette[(i+offset)%neonPalette.Length];
-            var b=neonPalette[(i+offset+1)%neonPalette.Length];
-            byte Blend(byte x,byte y)=>(byte)Math.Round(x+(y-x)*t);
-            neonScrollBrush.GradientStops[i].Color=Color.FromRgb(Blend(a.R,b.R),Blend(a.G,b.G),Blend(a.B,b.B));
-        }
     }
     async void OnLoaded(object sender,RoutedEventArgs e)
     {
         var wa=SystemParameters.WorkArea;Left=wa.Right-Width-18;Top=wa.Top+18;Height=Math.Min(Height,wa.Height-36);
         try{if(File.Exists(configPath)){var p=JsonSerializer.Deserialize<Prefs>(File.ReadAllText(configPath));if(p!=null){Width=Math.Clamp(p.Width,320,650);Height=Math.Clamp(p.Height,460,Math.Max(460,wa.Height));Left=Math.Clamp(p.Left,wa.Left,Math.Max(wa.Left,wa.Right-Width));Top=Math.Clamp(p.Top,wa.Top,Math.Max(wa.Top,wa.Bottom-Height));TopCheck.IsChecked=p.Topmost;GlassSlider.Value=p.Opacity;SpotifyId.Text=p.SpotifyId;climatePreferredDevice=p.ClimateDeviceId??"";ShowClimate.IsChecked=p.ShowClimate??true;ShowSpotify.IsChecked=p.ShowSpotify??true;ShowSystem.IsChecked=p.ShowSystem??true;ShowNetwork.IsChecked=p.ShowNetwork??true;speedtestPath=p.SpeedtestPath??"";ShowHue.IsChecked=p.ShowHue??true;hueSelected=p.HueSelected??"";}}}catch{}
         try{using var key=Registry.CurrentUser.OpenSubKey(@"Software\Microsoft\Windows\CurrentVersion\Run");StartupCheck.IsChecked=key?.GetValue("NoxHub")!=null;}catch{}
-        initialized=true;ApplySettings();ApplyModules();SpeedInitial();await Task.WhenAll(ShowSpotify.IsChecked==true?RefreshMusic():Task.CompletedTask,ShowSystem.IsChecked==true?RefreshHardware():Task.CompletedTask,ShowClimate.IsChecked==true?ClimateRestore():Task.CompletedTask,ShowHue.IsChecked==true?HueRestore():Task.CompletedTask);
+        initialized=true;ApplySettings();ApplyModules();SpeedInitial();SetupNeonWhenVisible();await Task.WhenAll(ShowSpotify.IsChecked==true?RefreshMusic():Task.CompletedTask,ShowSystem.IsChecked==true?RefreshHardware():Task.CompletedTask,ShowClimate.IsChecked==true?ClimateRestore():Task.CompletedTask,ShowHue.IsChecked==true?HueRestore():Task.CompletedTask);
     }
     void ApplySettings(){Topmost=TopCheck.IsChecked==true;Frame.Background=new SolidColorBrush(Color.FromArgb((byte)(GlassSlider.Value*2.55),13,11,20));}
     void SettingsChanged(object sender,RoutedEventArgs e){if(initialized)ApplySettings();}

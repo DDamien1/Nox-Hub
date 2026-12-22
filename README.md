@@ -1,4 +1,4 @@
-# NOX Hub 2.1.2
+# NOX Hub 2.1.3
 Application de bureau Windows 11 / x64. Cinq modules personnalisables : Climate Control (violet), Philips Hue (rose/violet), Spotify (magenta), System (cyan) et Speedtest (cyan/magenta). Discord retiré.
 
 ## Installateur Windows
@@ -62,3 +62,9 @@ Aucun serveur NOX, aucune télémétrie NOX. Les communications sont dirigées v
 ## Correctif 2.1.2
 - Dégradé néon dynamique rose/violet/cyan, partagé par le contour, le logo, la barre sous le titre et la barre de défilement. Les teintes suivent la position de défilement verticale de NOX Hub dans les deux sens. Elles restent fixes à l'arrêt ; aucune animation de fond ni minuterie dédiée.
 - En-tête allégé : NOX HUB seul.
+
+## Correctif 2.1.3
+- Retour à la base d’interface 2.1.0, titre simplifié et bouton diagnostic retiré.
+- Dégradé lié au scroll appliqué après affichage de la fenêtre, sans ressource WPF partagée mutable. Si la personnalisation de la barre échoue, elle reste au style Windows et le widget continue.
+- En cas d’erreur au démarrage, affichage du message et journal local %LOCALAPPDATA%/NoxHub/startup-error.txt, sans envoi externe.
+- Le lancement réel sur Windows reste à confirmer.
