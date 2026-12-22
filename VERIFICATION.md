@@ -1,4 +1,4 @@
-# Vérification NOX Hub 2.1.1
+# Vérification NOX Hub 2.1.2
 - Compilation : OK, .NET SDK 8.0.422, Release, RID win-x64, autonome.
 - Tests hors matériel : modèles Hue, Sensibo, Ookla ; voir tests/ et sorties de vérification.
 - XAML : analyse XML et liaisons événementielles, compilation WPF réussie.
@@ -7,3 +7,5 @@
 - Pas de test réel du Bridge ni du rendu WPF dans l’environnement Linux de compilation.
 
 - Installateur NSIS 3.11 par utilisateur, compilation locale. Ce programme et le rendu WPF restent à tester sur Windows.
+
+- Dégradé partagé asservi au défilement (sans animation continue) et titre simplifié : compilation WPF ; le rendu et la fluidité restent à vérifier sur la machine Windows de test.

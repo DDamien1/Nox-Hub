@@ -1,4 +1,4 @@
-# NOX Hub 2.1.1 — Midnight Cyberpunk
+# NOX Hub 2.1.2
 Application de bureau Windows 11 / x64. Cinq modules personnalisables : Climate Control (violet), Philips Hue (rose/violet), Spotify (magenta), System (cyan) et Speedtest (cyan/magenta). Discord retiré.
 
 ## Installateur Windows
@@ -58,3 +58,7 @@ Aucun serveur NOX, aucune télémétrie NOX. Les communications sont dirigées v
 ## Correctif 2.1.1
 - Barre de défilement fine et arrondie, dégradé violet/cyan et effet néon au survol.
 - Suppression du bouton diagnostic CPU dans le module Système ; relance administrateur conservée.
+
+## Correctif 2.1.2
+- Dégradé néon dynamique rose/violet/cyan, partagé par le contour, le logo, la barre sous le titre et la barre de défilement. Les teintes suivent la position de défilement verticale de NOX Hub dans les deux sens. Elles restent fixes à l'arrêt ; aucune animation de fond ni minuterie dédiée.
+- En-tête allégé : NOX HUB seul.

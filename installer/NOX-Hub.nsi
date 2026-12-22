@@ -9,10 +9,10 @@ Unicode true
  !error "Provide /DMANIFEST=path to generated uninstaller file list"
 !endif
 !ifndef OUTPUT
- !define OUTPUT "NOX-Hub-Setup-2.1.1-x64.exe"
+ !define OUTPUT "NOX-Hub-Setup-2.1.2-x64.exe"
 !endif
 !ifndef VERSION
- !define VERSION "2.1.1"
+ !define VERSION "2.1.2"
 !endif
 !ifndef ESTIMATED_KB
  !define ESTIMATED_KB 195000
@@ -24,7 +24,7 @@ RequestExecutionLevel user
 SetCompressor /SOLID zlib
 ShowInstDetails show
 ShowUninstDetails show
-BrandingText "NOX Hub | Midnight Cyberpunk"
+BrandingText "NOX Hub"
 VIProductVersion "${VERSION}.0"
 VIAddVersionKey /LANG=1036 "ProductName" "NOX Hub"
 VIAddVersionKey /LANG=1036 "FileDescription" "Programme d'installation NOX Hub"
@@ -39,7 +39,7 @@ VIAddVersionKey /LANG=1036 "LegalCopyright" "NOX Hub"
 !define MUI_UNICON "${ICON_PATH}"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Bienvenue dans NOX Hub"
-!define MUI_WELCOMEPAGE_TEXT "Installez NOX Hub ${VERSION} et ses cinq modules Midnight Cyberpunk.$\r$\n$\r$\nLes paramètres et les connexions existantes sont conservés. Le runtime .NET est inclus.$\r$\n$\r$\nFermez NOX Hub avant de poursuivre."
+!define MUI_WELCOMEPAGE_TEXT "Installez NOX Hub ${VERSION} et ses cinq modules.$\r$\n$\r$\nLes paramètres et les connexions existantes sont conservés. Le runtime .NET est inclus.$\r$\n$\r$\nFermez NOX Hub avant de poursuivre."
 !define MUI_FINISHPAGE_RUN "$INSTDIR\NOX Hub.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Lancer NOX Hub"
 !define MUI_FINISHPAGE_TEXT "NOX Hub est installé. Retrouvez-le dans le menu Démarrer.$\r$\n$\r$\nPour certains capteurs CPU, utilisez la relance administrateur proposée par le module Système."

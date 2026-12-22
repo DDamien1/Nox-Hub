@@ -32,7 +32,7 @@ internal sealed class Sensors:IDisposable
     static double? Temperature(IEnumerable<ISensor> source,params string[] names)=>TemperatureSensor(source,names)?.Value;
     static string Report(IEnumerable<ISensor> cpu,IEnumerable<ISensor> motherboard,ISensor? selected,string source)
     {
-        var rows=new List<string>{"NOX Hub 2.1.1 — Diagnostic capteur CPU","Source sélectionnée : "+source,"Élévation : "+(IsElevated()?"administrateur":"standard"),"PawnIO : "+PawnIoRegistration(),"Version bibliothèque : "+typeof(Computer).Assembly.GetName().Version,"Capteurs CPU :"};
+        var rows=new List<string>{"NOX Hub 2.1.2 — Diagnostic capteur CPU","Source sélectionnée : "+source,"Élévation : "+(IsElevated()?"administrateur":"standard"),"PawnIO : "+PawnIoRegistration(),"Version bibliothèque : "+typeof(Computer).Assembly.GetName().Version,"Capteurs CPU :"};
         foreach(var x in cpu.Where(x=>x.SensorType==SensorType.Temperature))rows.Add(x.Name+" = "+(x.Value.HasValue?x.Value.Value.ToString("0.0",System.Globalization.CultureInfo.InvariantCulture)+" °C":"indisponible"));
         rows.Add("Capteurs carte mère :");foreach(var x in motherboard.Where(x=>x.SensorType==SensorType.Temperature))rows.Add(x.Name+" = "+(x.Value.HasValue?x.Value.Value.ToString("0.0",System.Globalization.CultureInfo.InvariantCulture)+" °C":"indisponible"));
         return string.Join(Environment.NewLine,rows);
