@@ -1,7 +1,10 @@
-# NOX Hub 2.1.0 — Midnight Cyberpunk
+# NOX Hub 2.1.1 — Midnight Cyberpunk
 Application de bureau Windows 11 / x64. Cinq modules personnalisables : Climate Control (violet), Philips Hue (rose/violet), Spotify (magenta), System (cyan) et Speedtest (cyan/magenta). Discord retiré.
 
-## Démarrage
+## Installateur Windows
+Le programme d’installation NSIS par utilisateur inclut le runtime .NET, crée les raccourcis et conserve les préférences et connexions existantes. Pour le reconstruire depuis les sources, installer le SDK .NET 8 et NSIS 3, puis lancer installer/Build-Installer.ps1 dans PowerShell. Le fichier Setup .exe n’est pas versionné.
+
+## Démarrage manuel
 1. Fermer la version précédente de NOX Hub, conserver son dossier en sauvegarde.
 2. Cloner le dépôt ou télécharger son archive source dans un dossier stable.
 3. Depuis le dépôt source, installer le SDK .NET 8 puis lancer Construire-NOX-Hub.cmd. Une fois la compilation réussie, lancer Lancer-NOX-Hub.cmd. Le runtime est inclus dans la compilation autonome.
@@ -35,7 +38,7 @@ Pour Spotify Connect entre appareils, créer une application personnelle sur htt
 
 ## System
 Jauges CPU et GPU en demi-cercle, échelle fixe 0–110 °C ; le chiffre au centre est la mesure réelle, le pourcentage de charge est distinct. Source de température CPU indiquée. Les lectures 0 °C, non finies ou manifestement invalides sont exclues et une autre source CPU plausible est recherchée. Une mesure de carte mère explicitement nommée CPU peut servir de dernier recours et est identifiée comme telle. Si rien n'est accessible, « — °C » s'affiche. Si nécessaire, relancer NOX Hub en administrateur après consentement UAC. Ce mode a permis de lire le capteur du PC de test, sans garantir la compatibilité avec tous les PC.
-Si le CPU ne remonte pas, cliquer sur Diagnostic capteurs CPU et partager le texte copié (noms des capteurs, valeurs et indication des droits d'accès, sans clés/identifiants de compte). Conserver Windows Defender et les protections du noyau actifs. Le pilote PawnIO éventuellement nécessaire est indépendant, non fourni et non installé par NOX.
+Si le CPU ne remonte pas, utiliser la relance administrateur proposée par le module Système. Conserver Windows Defender et les protections du noyau actifs. Le pilote PawnIO éventuellement nécessaire est indépendant, non fourni et non installé par NOX.
 
 ## Speedtest · Ookla
 - Le module lance le CLI officiel Ookla installé séparément. Il ne contient pas le logiciel propriétaire Ookla, n'utilise pas ses identifiants, et ne déclenche aucun test automatique.
@@ -51,3 +54,7 @@ Aucun serveur NOX, aucune télémétrie NOX. Les communications sont dirigées v
 - Menus Climate Control : affichage explicite du nom de l'appareil et des choix français, sans chaîne de type C# ni propriétés internes.
 - Si la température CPU est indisponible en session standard, le module propose une relance volontaire avec confirmation UAC. Ce n'est pas le lancement par défaut et n'est pas mémorisé. Le diagnostic indique maintenant la version de LibreHardwareMonitor et si l'entrée de service PawnIO est repérée (sans prétendre que le pilote fonctionne).
 - L'exécution avec des privilèges administrateur ne garantit pas de récupérer un capteur absent. Si la température demeure indisponible, partager le diagnostic et ne pas désactiver les protections Windows.
+
+## Correctif 2.1.1
+- Barre de défilement fine et arrondie, dégradé violet/cyan et effet néon au survol.
+- Suppression du bouton diagnostic CPU dans le module Système ; relance administrateur conservée.

@@ -154,7 +154,7 @@
          </StackPanel></Border>
         </Grid>
         <Grid Margin="0,10,0,4"><TextBlock Text="RAM" Foreground="#73EDF5"/><TextBlock x:Name="RamText" Text="—" HorizontalAlignment="Right" Foreground="#73EDF5" FontFamily="Consolas"/></Grid><ProgressBar x:Name="RamBar"/>
-        <TextBlock x:Name="ExtraSensors" Text="" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,7,0,0"/><Button x:Name="HardwareElevate" Visibility="Collapsed" Content="Relancer avec accès administrateur" Click="ElevateForSensors" Margin="0,7,0,0" Padding="6,4"/><Button Content="Diagnostic capteurs CPU" Click="CopySensorDiagnostic" Margin="0,7,0,0" Padding="6,4"/>
+        <TextBlock x:Name="ExtraSensors" Text="" FontSize="11" Foreground="{StaticResource Muted}" Margin="0,7,0,0"/><Button x:Name="HardwareElevate" Visibility="Collapsed" Content="Relancer avec accès administrateur" Click="ElevateForSensors" Margin="0,7,0,0" Padding="6,4"/>
        </StackPanel>
       </StackPanel>
      </Border>
@@ -178,7 +178,7 @@
        </StackPanel>
       </StackPanel>
      </Border>
-     <TextBlock Text="NOX HUB  ·  2.1.0" Foreground="#766986" HorizontalAlignment="Center" FontSize="10" Margin="0,12,0,0"/>
+     <TextBlock Text="NOX HUB  ·  2.1.1" Foreground="#766986" HorizontalAlignment="Center" FontSize="10" Margin="0,12,0,0"/>
     </StackPanel>
    </ScrollViewer>
   </Grid>

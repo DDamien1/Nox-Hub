@@ -16,3 +16,6 @@ settings.json
 *.pfx
 *.pem
 *.key
+
+# Installers
+/NOX-Hub-Setup-*.exe

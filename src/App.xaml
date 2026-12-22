@@ -21,5 +21,48 @@
   <Style TargetType="ComboBoxItem"><Setter Property="Foreground" Value="#F3E9F8"/><Setter Property="Padding" Value="7,5"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem"><Border x:Name="Choice" Background="Transparent" Padding="{TemplateBinding Padding}"><TextBlock Text="{Binding DisplayText}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/></Border><ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Choice" Property="Background" Value="#49304E"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="Choice" Property="Background" Value="#382749"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style>
   <Style TargetType="CheckBox"><Setter Property="Foreground" Value="#E9D7F2"/><Setter Property="Margin" Value="0,5"/></Style>
   <Style TargetType="ProgressBar"><Setter Property="Height" Value="5"/><Setter Property="Background" Value="#392D47"/><Setter Property="Foreground" Value="#27E2EE"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ProgressBar"><Grid><Border Background="{TemplateBinding Background}" CornerRadius="3"/><Border x:Name="PART_Track" Background="Transparent"/><Border x:Name="PART_Indicator" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left" CornerRadius="3"/></Grid></ControlTemplate></Setter.Value></Setter></Style>
+  <Style x:Key="NeonScrollPage" TargetType="RepeatButton">
+   <Setter Property="Focusable" Value="False"/>
+   <Setter Property="IsTabStop" Value="False"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style x:Key="NeonScrollThumb" TargetType="Thumb">
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Thumb">
+    <Border x:Name="NeonThumb" CornerRadius="4" Margin="2" Opacity=".8">
+     <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#A77DF9" Offset="0"/><GradientStop Color="#27E2EE" Offset="1"/></LinearGradientBrush></Border.Background>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="NeonThumb" Property="Opacity" Value="1"/><Setter TargetName="NeonThumb" Property="Effect"><Setter.Value><DropShadowEffect Color="#A77DF9" BlurRadius="8" ShadowDepth="0" Opacity=".8"/></Setter.Value></Setter></Trigger>
+     <Trigger Property="IsDragging" Value="True"><Setter TargetName="NeonThumb" Property="Opacity" Value="1"/><Setter TargetName="NeonThumb" Property="Effect"><Setter.Value><DropShadowEffect Color="#27E2EE" BlurRadius="9" ShadowDepth="0" Opacity=".85"/></Setter.Value></Setter></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <Style TargetType="ScrollBar">
+   <Setter Property="Width" Value="12"/>
+   <Setter Property="Background" Value="#2B233C"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+    <Grid Background="Transparent">
+     <Border Background="{TemplateBinding Background}" Margin="3,0" CornerRadius="4" Opacity=".6" x:Name="Rail"/>
+     <Track x:Name="PART_Track" Orientation="{TemplateBinding Orientation}" IsDirectionReversed="True"
+      Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}">
+      <Track.DecreaseRepeatButton><RepeatButton x:Name="Decrease" Command="ScrollBar.PageUpCommand" Style="{StaticResource NeonScrollPage}"/></Track.DecreaseRepeatButton>
+      <Track.Thumb><Thumb x:Name="Thumb" Style="{StaticResource NeonScrollThumb}" MinHeight="24"/></Track.Thumb>
+      <Track.IncreaseRepeatButton><RepeatButton x:Name="Increase" Command="ScrollBar.PageDownCommand" Style="{StaticResource NeonScrollPage}"/></Track.IncreaseRepeatButton>
+     </Track>
+    </Grid>
+    <ControlTemplate.Triggers>
+     <Trigger Property="Orientation" Value="Horizontal">
+      <Setter TargetName="PART_Track" Property="IsDirectionReversed" Value="False"/>
+      <Setter TargetName="Decrease" Property="Command" Value="ScrollBar.PageLeftCommand"/>
+      <Setter TargetName="Increase" Property="Command" Value="ScrollBar.PageRightCommand"/>
+      <Setter TargetName="Thumb" Property="MinHeight" Value="0"/>
+      <Setter TargetName="Thumb" Property="MinWidth" Value="24"/>
+      <Setter TargetName="Rail" Property="Margin" Value="0,3"/>
+     </Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Thumb" Property="Opacity" Value=".25"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+   <Style.Triggers><Trigger Property="Orientation" Value="Horizontal"><Setter Property="Width" Value="Auto"/><Setter Property="Height" Value="12"/></Trigger></Style.Triggers>
+  </Style>
  </Application.Resources>
 </Application>
